@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, useSearchParams } from "react-router-dom";
+import { Link, NavLink, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Home,
   Search,
@@ -123,6 +123,8 @@ const filtros = [
 
 export default function Pesquisa() {
 
+    const navigate = useNavigate();
+
     // Recupera os parâmetros enviados pela Home
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -146,24 +148,6 @@ export default function Pesquisa() {
 
     // Controla os restaurantes favoritos
     const [favorito, setFavorito] = useState(false);
-
-    // Registra uma busca e atualiza a URL
-    function registrarBusca() {
-
-        const termo = pesquisa.trim();
-
-        if (!termo) return;
-
-        setSearchParams({ q: termo });
-
-        setBuscasRecentes((anteriores) => [
-            termo,
-            ...anteriores.filter(
-                (busca) => busca.toLowerCase() !== termo.toLowerCase()
-            )
-        ].slice(0, 4));
-
-    }
 
   function registrarBusca() {
     const termo = pesquisa.trim();
@@ -244,25 +228,25 @@ export default function Pesquisa() {
             <span>Buscar</span>
           </NavLink>
 
-          <a href="#pedidos" className="pesquisa-nav-link">
+          <Link to="/pedidos" className="pesquisa-nav-link">
             <ClipboardList />
             <span>Meus pedidos</span>
-          </a>
+          </Link>
 
-          <a href="#favoritos" className="pesquisa-nav-link">
+          <Link to="/favoritos" className="pesquisa-nav-link">
             <Heart />
             <span>Favoritos</span>
-          </a>
+          </Link>
 
-          <a href="#cupons" className="pesquisa-nav-link">
+          <Link to="/cupons" className="pesquisa-nav-link">
             <TicketPercent />
             <span>Cupons</span>
-          </a>
+          </Link>
 
-          <a href="#configuracoes" className="pesquisa-nav-link">
+          <Link to="/configuracoes" className="pesquisa-nav-link">
             <Settings />
             <span>Configurações</span>
-          </a>
+          </Link>
         </nav>
 
         {/* Mascote */}
@@ -330,7 +314,7 @@ export default function Pesquisa() {
           </button>
 
           {/* Perfil */}
-          <button className="pesquisa-profile">
+          <button className="pesquisa-profile" onClick={() => navigate("/perfil")}>
             <span>LC</span>
             <ChevronDown size={14} />
           </button>
